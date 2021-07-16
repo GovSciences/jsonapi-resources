@@ -320,7 +320,9 @@ module JSONAPI
             fail JSONAPI::Exceptions::RecordNotFound.new(missed_ids)
           end
           
-          @model.send("#{relation_name}") << related_records
+          @model.send("#{relation_name}") << related_records.sort_by { |record|
+            ids.index(record.send(relationship_resource_klass._primary_key).to_s)
+          }
         end
 
         @reload_needed = true
